@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Nexus auto-downloader",
+  "version": "1.0",
+  "description": "Automate Nexus Mods downloading",
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+
+  "host_permissions": [
+    "https://www.nexusmods.com/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.nexusmods.com/*/mods/*?tab=files&file_id=*"
+      ],
+      "js": ["content.js"]
+    }
+  ]
+}
